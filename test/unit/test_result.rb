@@ -49,6 +49,14 @@ module Awfy
       assert result.result_id.length > 0
     end
 
+    def test_result_id_differs_for_tests_in_the_same_report
+      ids = SecureRandom.stub(:hex, "000000") do
+        %w[first second].map { |test_name| Result.new(**@result_attributes.merge(test_name: test_name)).result_id }
+      end
+
+      assert_equal 2, ids.uniq.size
+    end
+
     def test_result_id_can_be_specified
       custom_id = "custom-result-id-123"
       result = Result.new(**@result_attributes.merge(result_id: custom_id))

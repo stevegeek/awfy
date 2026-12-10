@@ -31,6 +31,7 @@
 
 ### Fixed
 
+- Result ids include the test name and 8 random bytes. Before, tests in the same report stored at the same timestamp shared every part of the id except 3 random bytes, so a long run could hit `UNIQUE constraint failed: results.result_id` and lose a result.
 - Support benchmark-ips 2.15, whose `Stats::SD` constructor takes the measured time and iteration count. awfy works with benchmark-ips 2.14 and 2.15. Under 2.15, the IPS summary uses benchmark-ips's own mean (iterations per second over the whole run) instead of the mean of the per-cycle samples.
 - `--compare-with-branch` works again: the branch comparison runner now implements the runner interface that the commands call.
 - Branch and commit-range runs always restore the original branch or commit and your uncommitted changes, also when a run fails, and refuse to start in an unsafe git state (rebase, merge, cherry-pick, revert or bisect in progress, unmerged files, or no commit).

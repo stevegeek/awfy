@@ -101,13 +101,13 @@ module Awfy
     end
 
     def generate_new_result_id
-      "#{timestamp}-#{SecureRandom.hex(3)}-#{id_from_attributes}"
+      "#{timestamp}-#{SecureRandom.hex(8)}-#{id_from_attributes}"
     end
 
     private
 
     def id_from_attributes
-      "#{type}-#{runtime.value}-#{encode_component(branch || "unknown")}-#{encode_component(group_name)}-#{encode_component(report_name)}-#{control? ? "control" : "test"}-#{baseline? ? "baseline" : "result"}"
+      "#{type}-#{runtime.value}-#{encode_component(branch || "unknown")}-#{encode_component(group_name)}-#{encode_component(report_name)}-#{encode_component(test_name)}-#{control? ? "control" : "test"}-#{baseline? ? "baseline" : "result"}"
     end
 
     def encode_component(component)
